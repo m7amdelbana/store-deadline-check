@@ -1,0 +1,49 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 77;
+	objects = {
+		A1 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = A2;
+			targets = (
+				A3 /* Shop */,
+			);
+		};
+		A2 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5 /* Release */,
+			);
+		};
+		A3 /* Shop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4;
+			name = Shop;
+			productType = "com.apple.product-type.application";
+		};
+		A4 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6 /* Release */,
+			);
+		};
+		A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Shop/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop;
+			};
+			name = Release;
+		};
+	};
+	rootObject = A1 /* Project object */;
+}

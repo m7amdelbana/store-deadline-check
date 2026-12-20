@@ -1,0 +1,18 @@
+{
+  "name": "store-deadline-check",
+  "version": "0.1.0",
+  "description": "See which App Store and Google Play deadlines will block your next release, and when",
+  "type": "module",
+  "bin": { "store-deadline-check": "bin/store-deadline-check.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "test": "node --test",
+    "dates": "node scripts/check-dates.js",
+    "screenshot": "node docs/make-screenshot.js"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/m7amdelbana/store-deadline-check.git" },
+  "keywords": ["app-store", "google-play", "deadline", "target-sdk", "play-billing", "16kb", "uiscene", "privacy-manifest", "ios", "android"],
+  "author": "Mohamed Elbana",
+  "license": "MIT"
+}

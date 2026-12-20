@@ -1,0 +1,6 @@
+[versions]
+target-sdk = "35"
+billing = "8.0.0"
+
+[libraries]
+play-billing = { module = "com.android.billingclient:billing", version.ref = "billing" }

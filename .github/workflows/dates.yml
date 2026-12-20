@@ -1,0 +1,21 @@
+name: Dates
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [src/deadlines.js, scripts/check-dates.js, .github/workflows/dates.yml]
+  pull_request:
+    paths: [src/deadlines.js, scripts/check-dates.js]
+permissions:
+  contents: read
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run dates

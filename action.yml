@@ -1,0 +1,48 @@
+name: Store Deadline Check
+description: See which App Store and Google Play deadlines will block your next release
+author: Mohamed Elbana
+branding:
+  icon: calendar
+  color: orange
+inputs:
+  path:
+    description: Project folder to check
+    default: .
+  build:
+    description: An .aab or .apk whose native libraries should be checked too
+    default: ""
+  xcode:
+    description: Xcode version that you upload with
+    default: ""
+  target-sdk:
+    description: Android API level, when it can't be read from the project
+    default: ""
+  ignore:
+    description: Checks to skip, separated by commas
+    default: ""
+  fail-within:
+    description: Also fail when a deadline is this many days away
+    default: "0"
+  no-fail:
+    description: Set to "true" to never fail the job
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_BUILD: ${{ inputs.build }}
+        INPUT_XCODE: ${{ inputs.xcode }}
+        INPUT_TARGET_SDK: ${{ inputs.target-sdk }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_FAIL_WITHIN: ${{ inputs.fail-within }}
+        INPUT_NO_FAIL: ${{ inputs.no-fail }}
+      run: |
+        arguments=(--format github --fail-within "$INPUT_FAIL_WITHIN")
+        if [ -n "$INPUT_BUILD" ]; then arguments+=(--build "$INPUT_BUILD"); fi
+        if [ -n "$INPUT_XCODE" ]; then arguments+=(--xcode "$INPUT_XCODE"); fi
+        if [ -n "$INPUT_TARGET_SDK" ]; then arguments+=(--target-sdk "$INPUT_TARGET_SDK"); fi
+        if [ -n "$INPUT_IGNORE" ]; then arguments+=(--ignore "$INPUT_IGNORE"); fi
+        if [ "$INPUT_NO_FAIL" = "true" ]; then arguments+=(--no-fail); fi
+        node "$GITHUB_ACTION_PATH/bin/store-deadline-check.js" "${arguments[@]}" -- "$INPUT_PATH"

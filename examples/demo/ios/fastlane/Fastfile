@@ -1,0 +1,5 @@
+lane :release do
+  xcodes(version: "26.2")
+  build_app(scheme: "Shop")
+  upload_to_app_store
+end
